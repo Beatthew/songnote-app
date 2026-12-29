@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Songnote</title>
+<meta name="theme-color" content="#314953">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Songnote">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="listView">
+  <header class="list-head">
+    <h1>Dalok</h1>
+    <input id="search" type="search" placeholder="Keresés" aria-label="Keresés a dalok között" autocomplete="off" enterkeyhint="search">
+  </header>
+  <ol id="songs"></ol>
+  <p id="listEmpty" hidden></p>
+  <button id="addSong" class="primary">Új dal</button>
+</main>
+
+<main id="noteView" hidden>
+  <header class="note-head">
+    <button id="back" class="icon" aria-label="Vissza a dalokhoz"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <span class="grow"></span>
+    <button id="delSong" class="icon" aria-label="Dal törlése"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+    <button id="save" class="primary small">Mentés</button>
+  </header>
+  <input id="title" placeholder="Dal címe" aria-label="Dal címe" autocomplete="off" enterkeyhint="done" maxlength="120">
+  <div id="canvas">
+    <div id="stage"></div>
+    <p id="hint">Koppints bárhová, és írj szöveget vagy kottát.</p>
+  </div>
+  <div id="trash" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></div>
+</main>
+
+<section id="composer" role="dialog" aria-modal="true" aria-label="Jegyzet szerkesztése" hidden>
+  <div id="work">
+    <textarea id="text" rows="1" placeholder="Írj valamit" aria-label="Szöveg"></textarea>
+    <div id="preview" hidden></div>
+  </div>
+  <div id="bar">
+    <button id="cancel" class="icon" aria-label="Mégse"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="switch" role="group" aria-label="Billentyűzet">
+      <button id="modeText">Szöveg</button>
+      <button id="modeDrum">Kotta</button>
+    </div>
+    <button id="done" class="icon ok" aria-label="Kész"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+  </div>
+  <div id="keys" hidden>
+    <div class="keys-top">
+      <div id="subs" class="seg" role="group" aria-label="Felosztás"></div>
+      <div id="lens" class="seg" role="group" aria-label="Ütemek száma"></div>
+      <button id="undo" class="icon" aria-label="Visszavonás"><svg viewBox="0 0 24 24"><path d="M8 5L4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4"/></svg></button>
+    </div>
+    <div id="grid"></div>
+  </div>
+</section>
+
+<div id="toast" role="status" hidden><span></span><button></button></div>
+
+<script src="drums.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
